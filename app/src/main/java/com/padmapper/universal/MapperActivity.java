@@ -181,7 +181,10 @@ public class MapperActivity extends BaseActivity {
     }
 
     private Button btn(String s, View.OnClickListener l) {
-        Button b = new Button(this);\n        b.setSingleLine(true);\n        b.setTextSize(13);\n        b.setPadding(4, 8, 4, 8);
+        Button b = new Button(this);
+        b.setSingleLine(true);
+        b.setTextSize(13);
+        b.setPadding(4, 8, 4, 8);
         b.setText(s);
         b.setAllCaps(false);
         b.setTextSize(12);

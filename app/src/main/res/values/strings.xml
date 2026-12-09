@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PadMapper Universal</string>
+    <string name="a11y_desc">Descarta os botões originais do controle enquanto o PadMapper está ativo, para o jogo não receber o botão duas vezes. Não lê nem grava nada da tela.</string>
+</resources>

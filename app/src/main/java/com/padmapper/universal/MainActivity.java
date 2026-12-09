@@ -298,7 +298,7 @@ public class MainActivity extends BaseActivity {
     private LinearLayout rowOf(Button... bs) {
         LinearLayout r = new LinearLayout(this);
         r.setOrientation(LinearLayout.HORIZONTAL);
-        for (Button b : bs) r.addView(b, new LinearLayout.LayoutParams(0, -2, 1f));
+        for (Button b : bs) LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, -2, 1f);\n            lp.setMargins(2, 2, 2, 2);\n            r.addView(b, lp);
         return r;
     }
 
@@ -313,7 +313,7 @@ public class MainActivity extends BaseActivity {
     }
 
     private Button btn(String s, View.OnClickListener l) {
-        Button b = new Button(this);
+        Button b = new Button(this);\n        b.setSingleLine(true);\n        b.setTextSize(13);\n        b.setPadding(4, 8, 4, 8);
         b.setText(s);
         b.setAllCaps(false);
         b.setTextSize(12);

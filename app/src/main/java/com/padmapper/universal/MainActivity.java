@@ -298,9 +298,9 @@ public class MainActivity extends BaseActivity {
     private LinearLayout rowOf(Button... bs) {
         LinearLayout r = new LinearLayout(this);
         r.setOrientation(LinearLayout.HORIZONTAL);
-        for (Button b : bs) LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, -2, 1f);
+        for (Button b : bs) { LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, -2, 1f);
             lp.setMargins(2, 2, 2, 2);
-            r.addView(b, lp);
+            r.addView(b, lp); };
         return r;
     }
 

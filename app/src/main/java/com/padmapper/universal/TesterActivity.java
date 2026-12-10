@@ -160,8 +160,8 @@ public class TesterActivity extends BaseActivity {
                 axes.put(r.getAxis(), e.getAxisValue(r.getAxis()));
             }
         }
-        if (tvLeft != null) tvLeft.setText(String.format("LEFT STICK\n(%.0f%%, %.0f%%)", event.getAxisValue(android.view.MotionEvent.AXIS_X)*100, event.getAxisValue(android.view.MotionEvent.AXIS_Y)*100));
-        if (tvRight != null) tvRight.setText(String.format("RIGHT STICK\n(%.0f%%, %.0f%%)", event.getAxisValue(android.view.MotionEvent.AXIS_Z)*100, event.getAxisValue(android.view.MotionEvent.AXIS_RZ)*100));
+        if (tvLeft != null) tvLeft.setText(String.format("LEFT STICK\n(%.0f%%, %.0f%%)", e.getAxisValue(android.view.MotionEvent.AXIS_X)*100, e.getAxisValue(android.view.MotionEvent.AXIS_Y)*100));
+        if (tvRight != null) tvRight.setText(String.format("RIGHT STICK\n(%.0f%%, %.0f%%)", e.getAxisValue(android.view.MotionEvent.AXIS_Z)*100, e.getAxisValue(android.view.MotionEvent.AXIS_RZ)*100));
         tvAxes.setText(format(axes));
         return true;
     }

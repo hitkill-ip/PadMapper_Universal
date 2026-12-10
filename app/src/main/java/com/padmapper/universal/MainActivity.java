@@ -355,7 +355,7 @@ public class MainActivity extends BaseActivity {
         LinearLayout r = new LinearLayout(this);
         r.setOrientation(LinearLayout.HORIZONTAL);
         for (Button b : bs) { LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, -2, 1f);
-            lp.setMargins(2, 2, 2, 2);
+            lp.setMargins(2, 14, 2, 14);
             r.addView(b, lp); };
         return r;
     }
@@ -374,7 +374,7 @@ public class MainActivity extends BaseActivity {
         Button b = new Button(this);
         b.setSingleLine(true);
         b.setTextSize(13);
-        b.setPadding(4, 8, 4, 8);
+        b.setPadding(4, 28, 4, 28);
         b.setText(s);
         b.setAllCaps(false);
         b.setTextSize(12);

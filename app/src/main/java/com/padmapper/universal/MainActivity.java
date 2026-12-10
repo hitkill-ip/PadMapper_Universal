@@ -87,7 +87,7 @@ public class MainActivity extends BaseActivity {
             black.setOnClickListener(v -> {
                 hp.edit().putBoolean("seen", true).apply();
                 try {
-                    startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://youtube.com/@HITKILL.7")));
+                    startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://www.youtube.com/@hk7.ip.7")));
                 } catch (Exception e) {}
                 // tira a tela preta e mostra o app, sem recreate
                 ((android.view.ViewGroup) black.getParent()).removeView(black);

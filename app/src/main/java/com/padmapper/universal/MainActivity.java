@@ -66,11 +66,24 @@ public class MainActivity extends BaseActivity {
             LinearLayout black = new LinearLayout(this);
             black.setBackgroundColor(0xFF000000);
             black.setGravity(Gravity.CENTER);
+            black.setOrientation(LinearLayout.VERTICAL);
+            TextView top = new TextView(this);
+            top.setText("Segue aí, só aparece uma vez");
+            top.setTextColor(0xFFFFFFFF);
+            top.setTextSize(18);
+            top.setGravity(Gravity.CENTER);
+            black.addView(top);
             TextView htv = new TextView(this);
             htv.setText("@HITKILL.7");
             htv.setTextColor(0xFFFFFFFF);
             htv.setTextSize(28);
+            htv.setGravity(Gravity.CENTER);
             black.addView(htv);
+            TextView down = new TextView(this);
+            down.setText("\uD83D\uDC46");
+            down.setTextSize(28);
+            down.setGravity(Gravity.CENTER);
+            black.addView(down);
             black.setOnClickListener(v -> {
                 hp.edit().putBoolean("seen", true).apply();
                 try {

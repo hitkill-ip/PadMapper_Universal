@@ -174,6 +174,30 @@ public class MainActivity extends BaseActivity {
         root.addView(tv("Requer o app Shizuku iniciado (depuração sem fio). Sem root.", 11));
 
         setContentView(sv);
+        // VIDEO DE FUNDO PREENCHENDO A TELA
+        android.widget.VideoView bgVideo = new android.widget.VideoView(this);
+        bgVideo.setLayoutParams(new android.widget.FrameLayout.LayoutParams(
+            android.widget.FrameLayout.LayoutParams.MATCH_PARENT,
+            android.widget.FrameLayout.LayoutParams.MATCH_PARENT));
+        String videoPath = "android.resource://" + getPackageName() + "/" + R.raw.bg_video;
+        bgVideo.setVideoPath(videoPath);
+        bgVideo.setOnPreparedListener(mp -> {
+            mp.setLooping(true);
+            mp.setVolume(0f, 0f);
+            mp.setVideoScalingMode(android.media.MediaPlayer.VIDEO_SCALING_MODE_SCALE_TO_FIT_WITH_CROPPING);
+        });
+        bgVideo.start();
+        // Bota o video atrás de tudo
+        android.view.ViewGroup rootContent = (android.view.ViewGroup) findViewById(android.R.id.content);
+        rootContent.addView(bgVideo, 0);
+        // Sombra pra ler os botoes
+        android.view.View sombra = new android.view.View(this);
+        sombra.setBackgroundColor(android.graphics.Color.parseColor("#66000000"));
+        sombra.setLayoutParams(new android.widget.FrameLayout.LayoutParams(
+            android.widget.FrameLayout.LayoutParams.MATCH_PARENT,
+            android.widget.FrameLayout.LayoutParams.MATCH_PARENT));
+        rootContent.addView(sombra, 1);
+
         // MARCA DAGUA ANTI-CREDITO - @HITKILL.7 NO MEIO
         TextView watermark = new TextView(this);
         watermark.setText("@HITKILL.7");
@@ -355,7 +379,7 @@ public class MainActivity extends BaseActivity {
         LinearLayout r = new LinearLayout(this);
         r.setOrientation(LinearLayout.HORIZONTAL);
         for (Button b : bs) { LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, -2, 1f);
-            lp.setMargins(2, 2, 2, 2);
+            lp.setMargins(2, 22, 2, 22);
             r.addView(b, lp); };
         return r;
     }
@@ -374,7 +398,7 @@ public class MainActivity extends BaseActivity {
         Button b = new Button(this);
         b.setSingleLine(true);
         b.setTextSize(13);
-        b.setPadding(4, 8, 4, 8);
+        b.setPadding(4, 36, 4, 36);
         b.setText(s);
         b.setAllCaps(false);
         b.setTextSize(12);

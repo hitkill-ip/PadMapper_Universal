@@ -9,6 +9,8 @@ import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.view.Gravity;
+import android.content.SharedPreferences;
 import android.os.Handler;
 import android.os.Looper;
 import android.provider.Settings;
@@ -58,6 +60,24 @@ public class MainActivity extends BaseActivity {
     @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
+        SharedPreferences hp = getSharedPreferences("hitkill", MODE_PRIVATE);
+        if (!hp.getBoolean("seen", false)) {
+            LinearLayout black = new LinearLayout(this);
+            black.setBackgroundColor(0xFF000000);
+            black.setGravity(Gravity.CENTER);
+            TextView htv = new TextView(this);
+            htv.setText("@HITKILL.7");
+            htv.setTextColor(0xFFFFFFFF);
+            htv.setTextSize(28);
+            black.addView(htv);
+            black.setOnClickListener(v -> {
+                hp.edit().putBoolean("seen", true).apply();
+                startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://youtube.com/@HITKILL.7")));
+                recreate();
+            });
+            setContentView(black);
+            return;
+        }
         ScrollView sv = new ScrollView(this);
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);

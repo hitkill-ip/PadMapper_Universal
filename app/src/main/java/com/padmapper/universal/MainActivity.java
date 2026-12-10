@@ -174,6 +174,22 @@ public class MainActivity extends BaseActivity {
         root.addView(tv("Requer o app Shizuku iniciado (depuração sem fio). Sem root.", 11));
 
         setContentView(sv);
+        // MARCA DAGUA ANTI-CREDITO - @HITKILL.7 NO MEIO
+        TextView watermark = new TextView(this);
+        watermark.setText("@HITKILL.7");
+        watermark.setTextSize(32);
+        watermark.setTypeface(null, android.graphics.Typeface.BOLD);
+        watermark.setTextColor(android.graphics.Color.WHITE);
+        watermark.setAlpha(0.12f);
+        watermark.setRotation(-25);
+        watermark.setClickable(false);
+        watermark.setFocusable(false);
+        android.widget.FrameLayout.LayoutParams lp = new android.widget.FrameLayout.LayoutParams(
+            android.widget.FrameLayout.LayoutParams.WRAP_CONTENT,
+            android.widget.FrameLayout.LayoutParams.WRAP_CONTENT,
+            android.view.Gravity.CENTER);
+        addContentView(watermark, lp);
+
         Shizuku.addRequestPermissionResultListener(permL);
         reloadProfiles();
     }

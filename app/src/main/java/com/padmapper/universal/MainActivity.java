@@ -177,11 +177,11 @@ public class MainActivity extends BaseActivity {
         // MARCA DAGUA ANTI-CREDITO - @HITKILL.7 NO MEIO
         TextView watermark = new TextView(this);
         watermark.setText("@HITKILL.7");
-        watermark.setTextSize(32);
+        watermark.setTextSize(14);
         watermark.setTypeface(null, android.graphics.Typeface.BOLD);
         watermark.setTextColor(android.graphics.Color.WHITE);
-        watermark.setAlpha(0.12f);
-        watermark.setRotation(-25);
+        watermark.setAlpha(0.08f);
+        watermark.setRotation(0);
         watermark.setClickable(false);
         watermark.setFocusable(false);
         android.widget.FrameLayout.LayoutParams lp = new android.widget.FrameLayout.LayoutParams(

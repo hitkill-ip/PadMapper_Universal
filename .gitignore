@@ -4,3 +4,5 @@ local.properties
 *.apk
 .idea/
 out/
+*.jks
+minha-chave.jks

@@ -60,6 +60,12 @@ public class MainActivity extends BaseActivity {
     @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
+// AUMENTA DPI PRA INTERFACE FICAR MENOR - 1.5
+android.util.DisplayMetrics dm = getResources().getDisplayMetrics();
+float escala = 0.75f;
+dm.density = dm.density * escala;
+dm.scaledDensity = dm.scaledDensity * escala;
+dm.densityDpi = (int)(dm.densityDpi * escala);
         // tela preta por cima, sem fechar o app
         SharedPreferences hp = getSharedPreferences("hitkill", MODE_PRIVATE);
         if (!hp.getBoolean("seen", false)) {

@@ -18,9 +18,51 @@ import java.util.TreeMap;
 public class TesterActivity extends BaseActivity {
 
     private TextView tvDev, tvKeys, tvAxes, tvInj, tvLast;
+    private java.util.Map<Integer, android.widget.TextView> genViews = new java.util.HashMap<>();
+    private java.util.Map<Integer, android.widget.TextView> xboxViews = new java.util.HashMap<>();
+    private android.widget.TextView tvMapeado;
     private final Map<String, String> pressed = new LinkedHashMap<>();
     private final Map<Integer, Float> axes = new TreeMap<>();
     private final Map<Integer, Float> inj = new TreeMap<>();
+
+
+    private android.widget.TextView makeBtn(String txt) {
+        android.widget.TextView v = new android.widget.TextView(this);
+        v.setText(txt); v.setTextSize(13); v.setTextColor(android.graphics.Color.WHITE);
+        v.setPadding(18,18,18,18); v.setBackgroundColor(android.graphics.Color.parseColor("#333333"));
+        android.widget.LinearLayout.LayoutParams lp = new android.widget.LinearLayout.LayoutParams(android.widget.LinearLayout.LayoutParams.WRAP_CONTENT, android.widget.LinearLayout.LayoutParams.WRAP_CONTENT);
+        lp.setMargins(6,6,6,6); v.setLayoutParams(lp);
+        return v;
+    }
+    private String nomeGen(int kc) {
+        if (kc==96) return "BOTAO 1";
+        if (kc==97) return "BOTAO 2";
+        if (kc==99) return "BOTAO 3";
+        if (kc==100) return "BOTAO 4";
+        if (kc==102) return "L1 GEN";
+        if (kc==103) return "R1 GEN";
+        if (kc==104) return "L2 GEN";
+        if (kc==105) return "R2 GEN";
+        return "BTN "+kc;
+    }
+    private String nomeXbox(int kc) {
+        if (kc==96) return "A";
+        if (kc==97) return "B";
+        if (kc==99) return "X";
+        if (kc==100) return "Y";
+        if (kc==102) return "LB";
+        if (kc==103) return "RB";
+        if (kc==104) return "LT";
+        if (kc==105) return "RT";
+        return ""+kc;
+    }
+    private void acende(int kc, boolean on) {
+        android.widget.TextView g = genViews.get(kc);
+        if (g!=null) g.setBackgroundColor(on ? android.graphics.Color.parseColor("#2196F3") : android.graphics.Color.parseColor("#333333"));
+        android.widget.TextView x = xboxViews.get(kc);
+        if (x!=null) x.setBackgroundColor(on ? android.graphics.Color.parseColor("#4CAF50") : android.graphics.Color.parseColor("#333333"));
+        if (on && tvMapeado!=null) tvMapeado.setText("VIRA: " + nomeGen(kc) + " -> " + nomeXbox(kc) + " do Xbox");
+    }
 
     @Override
     protected void onCreate(Bundle b) {
@@ -28,6 +70,15 @@ public class TesterActivity extends BaseActivity {
         ScrollView sv = new ScrollView(this);
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
+    // GAMEPAD DUPLO 1.5
+    android.widget.TextView tTop = new android.widget.TextView(this); tTop.setText("EM CIMA - GENERICO (o que voce apertou)"); tTop.setTextColor(android.graphics.Color.parseColor("#2196F3")); root.addView(tTop);
+    int[] keys = new int[]{100,99,97,96,102,103,104,105};
+    android.widget.LinearLayout r1 = new android.widget.LinearLayout(this); r1.setOrientation(android.widget.LinearLayout.HORIZONTAL); r1.setGravity(android.view.Gravity.CENTER);
+    for (int k : keys) { android.widget.TextView v = makeBtn(nomeGen(k)); genViews.put(k, v); r1.addView(v); } root.addView(r1);
+    tvMapeado = new android.widget.TextView(this); tvMapeado.setText("VIRA: aperte um botao"); tvMapeado.setTextColor(android.graphics.Color.YELLOW); tvMapeado.setGravity(android.view.Gravity.CENTER); tvMapeado.setPadding(0,20,0,20); root.addView(tvMapeado);
+    android.widget.TextView tBot = new android.widget.TextView(this); tBot.setText("EMBAIXO - XBOX INJETADO (o que o jogo vai ver)"); tBot.setTextColor(android.graphics.Color.parseColor("#4CAF50")); root.addView(tBot);
+    android.widget.LinearLayout r2 = new android.widget.LinearLayout(this); r2.setOrientation(android.widget.LinearLayout.HORIZONTAL); r2.setGravity(android.view.Gravity.CENTER);
+    for (int k : keys) { android.widget.TextView v = makeBtn(nomeXbox(k)); xboxViews.put(k, v); r2.addView(v); } root.addView(r2);
         int p = dp(12);
         root.setPadding(p, p, p, p);
         sv.addView(root);
@@ -60,7 +111,7 @@ public class TesterActivity extends BaseActivity {
     }
 
     @Override
-    public boolean dispatchKeyEvent(KeyEvent e) {
+    public boolean dispatchKeyEvent(KeyEvent e) { acende(e.getKeyCode(), e.getAction()==KeyEvent.ACTION_DOWN);
         boolean injected = e.getDeviceId() == -1;
         boolean mine = injected ? KeyEvent.isGamepadButton(e.getKeyCode()) || isDpad(e.getKeyCode())
                 : InputUtil.isScanKey(e);

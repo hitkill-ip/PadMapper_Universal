@@ -21,6 +21,7 @@ public class TesterActivity extends BaseActivity {
     private java.util.Map<Integer, android.widget.TextView> genViews = new java.util.HashMap<>();
     private java.util.Map<Integer, android.widget.TextView> xboxViews = new java.util.HashMap<>();
     private android.widget.TextView tvMapeado;
+    private android.widget.TextView tvLeft, tvRight;
     private final Map<String, String> pressed = new LinkedHashMap<>();
     private final Map<Integer, Float> axes = new TreeMap<>();
     private final Map<Integer, Float> inj = new TreeMap<>();
@@ -56,6 +57,7 @@ public class TesterActivity extends BaseActivity {
         if (kc==105) return "RT";
         return ""+kc;
     }
+    private android.widget.TextView makeStick(String nome) { android.widget.TextView v = new android.widget.TextView(this); v.setText(nome + "\n(0%, 0%)"); v.setTextSize(14); v.setTextColor(android.graphics.Color.WHITE); v.setGravity(android.view.Gravity.CENTER); v.setPadding(20,20,20,20); v.setBackgroundColor(android.graphics.Color.parseColor("#222222")); return v; }
     private void acende(int kc, boolean on) {
         android.widget.TextView g = genViews.get(kc);
         if (g!=null) g.setBackgroundColor(on ? android.graphics.Color.parseColor("#2196F3") : android.graphics.Color.parseColor("#333333"));
@@ -76,6 +78,8 @@ public class TesterActivity extends BaseActivity {
     android.widget.LinearLayout r1 = new android.widget.LinearLayout(this); r1.setOrientation(android.widget.LinearLayout.HORIZONTAL); r1.setGravity(android.view.Gravity.CENTER);
     for (int k : keys) { android.widget.TextView v = makeBtn(nomeGen(k)); genViews.put(k, v); r1.addView(v); } root.addView(r1);
     tvMapeado = new android.widget.TextView(this); tvMapeado.setText("VIRA: aperte um botao"); tvMapeado.setTextColor(android.graphics.Color.YELLOW); tvMapeado.setGravity(android.view.Gravity.CENTER); tvMapeado.setPadding(0,20,0,20); root.addView(tvMapeado);
+    tvLeft = makeStick("LEFT STICK"); root.addView(tvLeft);
+    tvRight = makeStick("RIGHT STICK"); root.addView(tvRight);
     android.widget.TextView tBot = new android.widget.TextView(this); tBot.setText("EMBAIXO - XBOX INJETADO (o que o jogo vai ver)"); tBot.setTextColor(android.graphics.Color.parseColor("#4CAF50")); root.addView(tBot);
     android.widget.LinearLayout r2 = new android.widget.LinearLayout(this); r2.setOrientation(android.widget.LinearLayout.HORIZONTAL); r2.setGravity(android.view.Gravity.CENTER);
     for (int k : keys) { android.widget.TextView v = makeBtn(nomeXbox(k)); xboxViews.put(k, v); r2.addView(v); } root.addView(r2);
@@ -156,6 +160,8 @@ public class TesterActivity extends BaseActivity {
                 axes.put(r.getAxis(), e.getAxisValue(r.getAxis()));
             }
         }
+        if (tvLeft != null) tvLeft.setText(String.format("LEFT STICK\n(%.0f%%, %.0f%%)", event.getAxisValue(android.view.MotionEvent.AXIS_X)*100, event.getAxisValue(android.view.MotionEvent.AXIS_Y)*100));
+        if (tvRight != null) tvRight.setText(String.format("RIGHT STICK\n(%.0f%%, %.0f%%)", event.getAxisValue(android.view.MotionEvent.AXIS_Z)*100, event.getAxisValue(android.view.MotionEvent.AXIS_RZ)*100));
         tvAxes.setText(format(axes));
         return true;
     }

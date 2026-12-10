@@ -80,13 +80,13 @@ public class MapperActivity extends BaseActivity {
             row.addView(lbl, new LinearLayout.LayoutParams(0, -2, 1f));
 
             final Button b1 = btn("+", null);
-            final Button b2 = btn("+", null);
+            // b2 removido - agora só 1 botão por linha
             final String id = d.id;
             b1.setOnClickListener(v -> startCapture(id, 0));
-            b2.setOnClickListener(v -> startCapture(id, 1));
+//             b2.setOnClickListener(v -> startCapture(id, 1)); // removido - só 1 botão
             row.addView(b1, new LinearLayout.LayoutParams(dp(112), dp(46)));
-            row.addView(b2, new LinearLayout.LayoutParams(dp(112), dp(46)));
-            btns.put(d.id, new Button[]{b1, b2});
+            // row.addView(b2, removido new LinearLayout.LayoutParams(dp(112), dp(46)));
+            btns.put(d.id, new Button[]{b1});
             list.addView(row, rlp);
             refreshRow(d.id);
         }
@@ -131,7 +131,7 @@ public class MapperActivity extends BaseActivity {
         String[] v = profile.get(id);
         Button[] bs = btns.get(id);
         bs[0].setText(ProfileManager.display(v[0]));
-        bs[1].setText(ProfileManager.display(v[1]));
+        // bs[1] removido - só 1 botão
     }
 
     @Override

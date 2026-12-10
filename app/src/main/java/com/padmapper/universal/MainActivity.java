@@ -60,6 +60,7 @@ public class MainActivity extends BaseActivity {
     @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
+        // tela preta por cima, sem fechar o app
         SharedPreferences hp = getSharedPreferences("hitkill", MODE_PRIVATE);
         if (!hp.getBoolean("seen", false)) {
             LinearLayout black = new LinearLayout(this);
@@ -72,11 +73,17 @@ public class MainActivity extends BaseActivity {
             black.addView(htv);
             black.setOnClickListener(v -> {
                 hp.edit().putBoolean("seen", true).apply();
-                startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://youtube.com/@HITKILL.7")));
-                recreate();
+                try {
+                    startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://youtube.com/@HITKILL.7")));
+                } catch (Exception e) {}
+                // tira a tela preta e mostra o app, sem recreate
+                ((android.view.ViewGroup) black.getParent()).removeView(black);
             });
-            setContentView(black);
-            return;
+            // vai ser adicionado no final do onCreate
+            getWindow().getDecorView().post(() -> {
+                android.view.ViewGroup root = (android.view.ViewGroup) getWindow().getDecorView();
+                root.addView(black, new android.view.ViewGroup.LayoutParams(-1, -1));
+            });
         }
         ScrollView sv = new ScrollView(this);
         LinearLayout root = new LinearLayout(this);
